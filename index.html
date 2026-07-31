@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impact in numbers</title>
+<style>
+  :root {
+    --green: #23a066;
+    --lime: #c0d73f;
+    --white: #ffffff;
+    --page-bg: #f4f1ea;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--page-bg);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .filler {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9a9484;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ===== PACING DIAL 1: total scroll length of the section ===== */
+  .impact-track {
+    position: relative;
+    height: 450vh;
+  }
+
+  .impact-panel {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    background: var(--green);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+
+  .impact-inner {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 6.5vw;
+  }
+
+  .impact-title {
+    color: var(--white);
+    font-size: clamp(28px, 3.3vw, 52px);
+    font-weight: 400;
+    margin: 0 0 clamp(32px, 5vw, 72px) 0;
+    letter-spacing: -0.01em;
+  }
+  .impact-title em {
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: clamp(24px, 3vw, 56px);
+    row-gap: clamp(36px, 5vw, 72px);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .stat {
+    display: flex;
+    gap: clamp(14px, 1.4vw, 22px);
+    align-items: flex-start;
+    opacity: 0;
+    transform: translateY(28px);
+    /* ===== PACING DIAL 2: fade duration per block ===== */
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .stat.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .stat-icon {
+    flex: 0 0 auto;
+    width: clamp(52px, 5vw, 76px);
+    height: clamp(52px, 5vw, 76px);
+    color: var(--lime);
+  }
+  .stat-icon svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    fill: currentColor;
+  }
+
+  .stat-body { padding-top: 2px; }
+
+  .stat-number {
+    color: var(--white);
+    font-size: clamp(24px, 2.2vw, 34px);
+    font-weight: 400;
+    line-height: 1.1;
+    margin: 0 0 8px 0;
+  }
+
+  .stat-text {
+    color: var(--white);
+    font-size: clamp(14px, 1.05vw, 17px);
+    line-height: 1.55;
+    margin: 0;
+    max-width: 22ch;
+  }
+
+  @media (max-width: 860px) {
+    .impact-track { height: auto; }
+    .impact-panel {
+      position: static;
+      height: auto;
+      padding: 72px 0 88px;
+      display: block;
+    }
+    .stats-grid { grid-template-columns: 1fr; row-gap: 40px; }
+    .stat-text { max-width: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .impact-track { height: auto; }
+    .impact-panel { position: static; height: auto; padding: 72px 0 88px; display: block; }
+    .stat { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="filler">scroll down ↓</div>
+
+<div class="impact-track" id="track">
+  <div class="impact-panel">
+    <div class="impact-inner">
+      <h2 class="impact-title">Impact in <em>numbers</em></h2>
+
+      <ul class="stats-grid">
+        <li class="stat">
+          <div class="stat-icon" data-icon="mouse"></div>
+          <div class="stat-body">
+            <p class="stat-number">265</p>
+            <p class="stat-text">Animals translocated across four species</p>
+          </div>
+        </li>
+
+        <li class="stat">
+          <div class="stat-icon" data-icon="fire"></div>
+          <div class="stat-body">
+            <p class="stat-number">55%</p>
+            <p class="stat-text">Reduction in late dry-season wildfire across more than 5 million hectares</p>
+          </div>
+        </li>
+
+        <li class="stat">
+          <div class="stat-icon" data-icon="camera"></div>
+          <div class="stat-body">
+            <p class="stat-number">304,062</p>
+            <p class="stat-text">Live and camera trap nights monitoring wildlife</p>
+          </div>
+        </li>
+
+        <li class="stat">
+          <div class="stat-icon" data-icon="cat"></div>
+          <div class="stat-body">
+            <p class="stat-number">384</p>
+            <p class="stat-text">Feral predators removed, protecting up to 146,167 prey animals</p>
+          </div>
+        </li>
+
+        <li class="stat">
+          <div class="stat-icon" data-icon="weed"></div>
+          <div class="stat-body">
+            <p class="stat-number">274,949</p>
+            <p class="stat-text">Weeds treated or removed across 11,394 hectares</p>
+          </div>
+        </li>
+
+        <li class="stat">
+          <div class="stat-icon" data-icon="pig"></div>
+          <div class="stat-body">
+            <p class="stat-number">11,094</p>
+            <p class="stat-text">Feral herbivores removed to improve conservation outcomes</p>
+          </div>
+        </li>
+
+        <li class="stat">
+          <div class="stat-icon" data-icon="book"></div>
+          <div class="stat-body">
+            <p class="stat-number">33</p>
+            <p class="stat-text">Peer-reviewed publications about AWC research and sites</p>
+          </div>
+        </li>
+
+        <li class="stat">
+          <div class="stat-icon" data-icon="student"></div>
+          <div class="stat-body">
+            <p class="stat-number">1,311</p>
+            <p class="stat-text">Students inspired to protect Australia's wildlife and landscapes</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="filler">…and out the other side</div>
+
+<script src="icons.js"></script>
+<script>
+  /* Inject the icons */
+  document.querySelectorAll('[data-icon]').forEach(function (slot) {
+    var name = slot.getAttribute('data-icon');
+    if (window.AWC_ICONS && window.AWC_ICONS[name]) {
+      slot.innerHTML = window.AWC_ICONS[name];
+    }
+  });
+
+  /* ===== PACING DIALS 3 & 4 =====
+     START = how far in before block 1 appears
+     END   = how far in before block 8 has appeared  */
+  var START = 0.05;
+  var END   = 0.65;
+
+  var track = document.getElementById('track');
+  var stats = document.querySelectorAll('.stat');
+
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mobile  = window.matchMedia('(max-width: 860px)').matches;
+
+  function update() {
+    var rect = track.getBoundingClientRect();
+    var scrollable = track.offsetHeight - window.innerHeight;
+    var progress = Math.max(0, Math.min(1, (-rect.top) / scrollable));
+    var span = (END - START) / stats.length;
+
+    stats.forEach(function (el, i) {
+      if (progress >= START + (span * i)) el.classList.add('is-visible');
+    });
+  }
+
+  function fallback() {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.25 });
+    stats.forEach(function (el) { io.observe(el); });
+  }
+
+  if (reduced || mobile) {
+    fallback();
+  } else {
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+</script>
+
+</body>
+</html>
