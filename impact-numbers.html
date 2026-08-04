@@ -35,7 +35,7 @@
   /* ===== PACING DIAL 1: total scroll length of the section ===== */
   .impact-track {
     position: relative;
-    height: 450vh;
+    height: 380vh;
   }
 
   .impact-panel {
@@ -82,9 +82,9 @@
     gap: clamp(14px, 1.4vw, 22px);
     align-items: flex-start;
     opacity: 0;
-    transform: translateY(28px);
+    transform: translateY(24px);
     /* ===== PACING DIAL 2: fade duration per block ===== */
-    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .stat.is-visible {
@@ -232,11 +232,13 @@
     }
   });
 
-  /* ===== PACING DIALS 3 & 4 =====
-     START = how far in before block 1 appears
-     END   = how far in before block 8 has appeared  */
-  var START = 0.05;
-  var END   = 0.65;
+  /* ===== PACING DIALS 3, 4 & 5 =====
+     FIRST_START = block 1 animates in almost immediately
+     REST_START  = how far in before block 2 appears
+     END         = how far in before block 8 has appeared  */
+  var FIRST_START = 0.025;
+  var REST_START  = 0.12;
+  var END         = 0.72;
 
   var track = document.getElementById('track');
   var stats = document.querySelectorAll('.stat');
@@ -248,10 +250,16 @@
     var rect = track.getBoundingClientRect();
     var scrollable = track.offsetHeight - window.innerHeight;
     var progress = Math.max(0, Math.min(1, (-rect.top) / scrollable));
-    var span = (END - START) / stats.length;
+    var restSteps = Math.max(stats.length - 2, 1);
 
     stats.forEach(function (el, i) {
-      if (progress >= START + (span * i)) el.classList.add('is-visible');
+      var threshold = FIRST_START;
+
+      if (i > 0) {
+        threshold = REST_START + ((END - REST_START) / restSteps) * (i - 1);
+      }
+
+      if (progress >= threshold) el.classList.add('is-visible');
     });
   }
 
